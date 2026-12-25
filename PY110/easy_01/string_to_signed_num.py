@@ -28,6 +28,14 @@ Data Structure:
 Algorithm:
 ----------
 - check the first character
+- if it is '+' then return the integer from the 
+  string at index 1 up to the last character with a + sign
+
+- else if it is '-' then return the integer from the 
+  string at index 1 up to the last character with a - sign  
+
+- else return the integer from the 
+  string at index 0 up to the last character with a + sign
 
 
 """
@@ -51,3 +59,17 @@ def string_to_integer(s):
     value = 0
     for char in s:
         value = 10 * value + DIGITS[char]
+    
+    return value
+
+def string_to_signed_integer(digits):
+    if digits[0] == '+':
+        return +string_to_integer(digits[1:])
+    elif digits[0] == '-':
+        return -string_to_integer(digits[1:])
+    else:
+        return string_to_integer(digits)
+
+print(string_to_signed_integer("4321") == 4321)  # True
+print(string_to_signed_integer("-570") == -570)  # True
+print(string_to_signed_integer("+100") == 100)   # True
